@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferreira & Associados — Advocacia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --navy:     #0B1120;
+  --navy2:    #111827;
+  --navy3:    #1C2A40;
+  --gold:     #B8963E;
+  --gold2:    #D4AF6A;
+  --gold3:    #F0D090;
+  --white:    #F8F6F1;
+  --offwhite: #EDE9E0;
+  --muted:    #8A8070;
+  --text:     #2C2416;
+  --green:    #25D366;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6rem 6%;
+  transition: all .4s ease;
+}
+nav.solid {
+  background: rgba(11,17,32,.96);
+  backdrop-filter: blur(12px);
+  padding: 1rem 6%;
+  border-bottom: 1px solid rgba(184,150,62,.15);
+}
+.logo {
+  display: flex; flex-direction: column;
+  text-decoration: none;
+}
+.logo-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem; font-weight: 600;
+  color: #fff; letter-spacing: .06em;
+  line-height: 1;
+}
+.logo-main span { color: var(--gold2); }
+.logo-sub {
+  font-size: .5rem; letter-spacing: .35em;
+  text-transform: uppercase; color: rgba(255,255,255,.35);
+  margin-top: .25rem;
+}
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,.65); text-decoration: none; font-weight: 400;
+  transition: color .25s;
+}
+.nav-links a:hover { color: var(--gold2); }
+.nav-cta {
+  border: 1px solid rgba(184,150,62,.5) !important;
+  color: var(--gold2) !important;
+  padding: .5rem 1.3rem;
+  transition: all .25s !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; border-color: var(--gold) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1800&q=80&auto=format&fit=crop');
+  background-size: cover; background-position: center 30%;
+  opacity: .18;
+}
+.hero-lines {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(184,150,62,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,150,62,.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(184,150,62,.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  width: 100%; padding: 0 6%;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+
+.hero-left {}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font-size: .62rem; letter-spacing: .35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2rem;
+  opacity: 0; animation: up .7s .2s forwards;
+}
+.hero-eyebrow::before { content:''; width: 30px; height: 1px; background: var(--gold); }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-weight: 600; line-height: 1.05; color: #fff;
+  margin-bottom: 1.8rem;
+  opacity: 0; animation: up .7s .4s forwards;
+}
+.hero-title em { display: block; font-style: italic; color: var(--gold2); }
+
+.hero-desc {
+  font-size: .88rem; font-weight: 300; line-height: 1.9;
+  color: rgba(255,255,255,.5); max-width: 440px;
+  margin-bottom: 3rem;
+  opacity: 0; animation: up .7s .6s forwards;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: up .7s .8s forwards;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--gold); color: var(--navy);
+  padding: .95rem 2.2rem; border-radius: 1px;
+  font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+  font-weight: 600; text-decoration: none;
+  transition: background .25s, transform .2s;
+}
+.btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: .6rem;
+  border: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.7);
+  padding: .95rem 2.2rem; border-radius: 1px;
+  font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+  text-decoration: none; transition: all .25s;
+}
+.btn-ghost:hover { border-color: var(--gold2); color: var(--gold2); }
+
+.hero-right {
+  display: flex; flex-direction: column; gap: 1rem;
+  opacity: 0; animation: up .7s 1s forwards;
+}
+.hero-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(184,150,62,.18);
+  border-left: 3px solid var(--gold);
+  padding: 1.4rem 1.8rem;
+  display: flex; align-items: center; gap: 1.2rem;
+  transition: background .3s;
+}
+.hero-card:hover { background: rgba(184,150,62,.06); }
+.hero-card-icon {
+  font-size: 1.4rem; flex-shrink: 0;
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  background: rgba(184,150,62,.1); border-radius: 2px;
+}
+.hero-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: .2rem;
+}
+.hero-card-text { font-size: .72rem; font-weight: 300; color: rgba(255,255,255,.45); line-height: 1.5; }
+
+.hero-bottom {
+  position: absolute; bottom: 3rem; left: 6%; right: 6%;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  z-index: 2;
+  opacity: 0; animation: up .7s 1.2s forwards;
+}
+.hero-stats { display: flex; gap: 3.5rem; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem; font-weight: 300; color: var(--gold2); line-height: 1;
+}
+.stat-label { font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-top: .3rem; }
+
+.hero-scroll {
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.25);
+}
+.scroll-line { width: 40px; height: 1px; background: rgba(255,255,255,.15); }
+
+/* ── STRIP ── */
+.strip {
+  background: var(--gold);
+  padding: 1rem 6%;
+  display: flex; justify-content: center; align-items: center;
+  gap: 2.5rem; flex-wrap: wrap;
+}
+.strip-item {
+  font-size: .65rem; letter-spacing: .22em; text-transform: uppercase;
+  font-weight: 600; color: var(--navy); white-space: nowrap;
+}
+.strip-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--navy); opacity: .3; }
+
+/* ── SECTIONS ── */
+.section { padding: 7rem 6%; }
+.label {
+  display: inline-flex; align-items: center; gap: .7rem;
+  font-size: .62rem; letter-spacing: .32em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem; font-weight: 500;
+}
+.label::before { content:''; width: 24px; height: 1px; background: var(--gold); }
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 600; line-height: 1.1; color: var(--text);
+  margin-bottom: 1.4rem;
+}
+.heading em { color: var(--gold); font-style: italic; }
+.heading-light { color: #fff; }
+.heading-light em { color: var(--gold2); }
+
+/* ── SOBRE ── */
+.sobre { background: var(--white); }
+.sobre-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+}
+.sobre-content p {
+  font-size: .9rem; font-weight: 300; line-height: 2;
+  color: var(--muted); margin-bottom: 1.2rem;
+}
+.sobre-valores {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+  margin: 2rem 0 2.5rem;
+}
+.valor-item {
+  padding: 1.2rem;
+  border: 1px solid var(--offwhite);
+  border-top: 2px solid var(--gold);
+  background: var(--white);
+}
+.valor-title { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
+.valor-text { font-size: .8rem; font-weight: 300; color: var(--muted); line-height: 1.6; }
+
+.sobre-img-wrap {
+  position: relative; height: 560px;
+}
+.sobre-img-a {
+  position: absolute; top: 0; right: 0;
+  width: 80%; height: 78%;
+  object-fit: cover; display: block;
+  box-shadow: 0 25px 60px rgba(11,17,32,.25);
+}
+.sobre-img-b {
+  position: absolute; bottom: 0; left: 0;
+  width: 50%; height: 48%;
+  object-fit: cover; display: block;
+  border: 5px solid var(--white);
+  box-shadow: 0 15px 40px rgba(11,17,32,.2);
+}
+.sobre-badge {
+  position: absolute; bottom: 2rem; right: 1rem;
+  background: var(--gold);
+  padding: 1.2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(184,150,62,.3);
+}
+.badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 600; color: var(--navy); line-height: 1;
+}
+.badge-txt { font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; color: var(--navy); opacity: .7; margin-top: .2rem; }
+
+/* ── ÁREAS ── */
+.areas { background: var(--navy); }
+.areas-inner { max-width: 1200px; margin: 0 auto; }
+.areas-header { text-align: center; margin-bottom: 4rem; }
+.areas-header .label { justify-content: center; }
+.areas-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(184,150,62,.12);
+  border: 1px solid rgba(184,150,62,.12);
+}
+.area-item {
+  background: var(--navy2);
+  padding: 2.5rem 2rem;
+  transition: background .3s;
+  position: relative; overflow: hidden;
+}
+.area-item::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .35s ease;
+}
+.area-item:hover { background: rgba(184,150,62,.05); }
+.area-item:hover::after { transform: scaleX(1); }
+.area-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+.area-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600; color: #fff;
+  margin-bottom: .6rem;
+}
+.area-text { font-size: .8rem; font-weight: 300; color: rgba(255,255,255,.45); line-height: 1.7; }
+
+/* ── EQUIPE ── */
+.equipe { background: var(--offwhite); }
+.equipe-inner { max-width: 1200px; margin: 0 auto; }
+.equipe-header { text-align: center; margin-bottom: 4rem; }
+.equipe-header .label { justify-content: center; }
+.equipe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.advogado-card {
+  background: var(--white);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(11,17,32,.08);
+  transition: transform .3s, box-shadow .3s;
+}
+.advogado-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(11,17,32,.14); }
+.adv-img-wrap { width: 100%; aspect-ratio: 3/4; overflow: hidden; }
+.adv-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .5s; }
+.advogado-card:hover .adv-img-wrap img { transform: scale(1.04); }
+.adv-body { padding: 1.6rem; border-top: 2px solid var(--gold); }
+.adv-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600; color: var(--text); margin-bottom: .2rem;
+}
+.adv-role { font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: .8rem; font-weight: 500; }
+.adv-oab { font-size: .75rem; color: var(--muted); font-weight: 300; }
+
+/* ── PROCESSO ── */
+.processo { background: var(--white); }
+.processo-inner { max-width: 1000px; margin: 0 auto; }
+.processo-header { text-align: center; margin-bottom: 4rem; }
+.processo-header .label { justify-content: center; }
+.steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+.steps::before {
+  content: '';
+  position: absolute; left: 28px; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, var(--gold), rgba(184,150,62,.1));
+}
+.step {
+  display: flex; gap: 2rem; align-items: flex-start;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--offwhite);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--navy); border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; z-index: 1;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 600; color: var(--gold2);
+}
+.step-content {}
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem; font-weight: 600; color: var(--text); margin-bottom: .4rem;
+}
+.step-text { font-size: .85rem; font-weight: 300; color: var(--muted); line-height: 1.8; }
+
+/* ── DEPOIMENTOS ── */
+.depos { background: var(--navy3); }
+.depos-inner { max-width: 1200px; margin: 0 auto; }
+.depos-header { text-align: center; margin-bottom: 4rem; }
+.depos-header .label { justify-content: center; color: var(--gold2); }
+.depos-header .label::before { background: var(--gold2); }
+.depos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.depo {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(184,150,62,.15);
+  padding: 2rem;
+  position: relative;
+}
+.depo::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; color: rgba(184,150,62,.15);
+  position: absolute; top: .5rem; left: 1.5rem;
+  line-height: 1; pointer-events: none;
+}
+.depo-stars { color: var(--gold); font-size: .8rem; letter-spacing: .12em; margin-bottom: 1rem; }
+.depo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-style: italic; font-weight: 300;
+  line-height: 1.85; color: rgba(255,255,255,.65); margin-bottom: 1.5rem;
+}
+.depo-author { display: flex; align-items: center; gap: .8rem; }
+.depo-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+.depo-name { font-size: .82rem; font-weight: 500; color: #fff; }
+.depo-caso { font-size: .68rem; color: rgba(255,255,255,.35); letter-spacing: .05em; }
+
+/* ── CTA ── */
+.cta-section {
+  background: var(--gold);
+  padding: 6rem 6%;
+  text-align: center;
+}
+.cta-section .heading { color: var(--navy); margin-bottom: .8rem; }
+.cta-section .heading em { color: var(--navy); text-decoration: underline; text-decoration-color: rgba(11,17,32,.3); }
+.cta-sub { font-size: .9rem; font-weight: 300; color: rgba(11,17,32,.65); margin-bottom: 2.5rem; line-height: 1.8; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-navy {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--navy); color: #fff;
+  padding: 1rem 2.4rem; border-radius: 1px;
+  font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+  font-weight: 500; text-decoration: none;
+  transition: background .25s, transform .2s;
+}
+.btn-navy:hover { background: var(--navy2); transform: translateY(-2px); }
+.btn-outline-navy {
+  display: inline-flex; align-items: center; gap: .6rem;
+  border: 1px solid rgba(11,17,32,.4); color: var(--navy);
+  padding: 1rem 2.4rem; border-radius: 1px;
+  font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+  text-decoration: none; font-weight: 500;
+  transition: all .25s;
+}
+.btn-outline-navy:hover { background: rgba(11,17,32,.08); }
+
+/* ── CONTATO ── */
+.contato { background: var(--navy); }
+.contato-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+}
+.contato-img-wrap { width: 100%; aspect-ratio: 4/3; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,.4); }
+.contato-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.contato-content .label { color: var(--gold2); }
+.contato-content .label::before { background: var(--gold2); }
+.info-items { display: flex; flex-direction: column; gap: 1.2rem; margin: 2rem 0 2.5rem; }
+.info-item { display: flex; align-items: flex-start; gap: 1rem; }
+.info-icon {
+  width: 38px; height: 38px; flex-shrink: 0;
+  background: rgba(184,150,62,.12); border: 1px solid rgba(184,150,62,.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem;
+}
+.info-label { font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: .3rem; font-weight: 500; }
+.info-value { font-size: .88rem; font-weight: 300; color: rgba(255,255,255,.65); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer { background: var(--navy2); border-top: 1px solid rgba(184,150,62,.1); padding: 3.5rem 6% 1.5rem; }
+.footer-inner {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,.06);
+  margin-bottom: 1.5rem;
+}
+.f-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: #fff; margin-bottom: .6rem; }
+.f-logo span { color: var(--gold2); }
+.f-tagline { font-size: .8rem; font-weight: 300; color: rgba(255,255,255,.3); line-height: 1.8; max-width: 200px; }
+.f-col-title { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.f-links { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+.f-links a { font-size: .8rem; font-weight: 300; color: rgba(255,255,255,.35); text-decoration: none; transition: color .2s; }
+.f-links a:hover { color: var(--gold2); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+.f-copy { font-size: .68rem; color: rgba(255,255,255,.18); }
+.f-oab { font-size: .68rem; color: rgba(184,150,62,.4); }
+
+/* ── WHATSAPP ── */
+.wa {
+  position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 9000;
+  display: flex; align-items: center; gap: .7rem;
+  background: var(--green); color: #fff; text-decoration: none;
+  padding: .8rem 1.4rem .8rem .9rem; border-radius: 50px;
+  font-size: .75rem; font-weight: 600; letter-spacing: .04em;
+  box-shadow: 0 8px 28px rgba(37,211,102,.4);
+  transition: transform .25s, box-shadow .25s;
+  animation: wap 2.5s infinite;
+}
+.wa:hover { transform: scale(1.06) translateY(-2px); }
+.wa svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.on { opacity: 1; transform: translateY(0); }
+
+@keyframes up { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
+@keyframes wap { 0%,100% { box-shadow: 0 8px 28px rgba(37,211,102,.4); } 50% { box-shadow: 0 8px 38px rgba(37,211,102,.65); } }
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-bottom { position: static; margin-top: 3rem; flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .sobre-inner, .contato-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .sobre-img-wrap { height: 320px; }
+  .areas-grid, .equipe-grid, .depos-grid { grid-template-columns: 1fr; }
+  .sobre-valores { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <span class="logo-main">Ferreira <span>&</span> Associados</span>
+    <span class="logo-sub">Advocacia & Consultoria Jurídica</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">O Escritório</a></li>
+    <li><a href="#areas">Áreas</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li><a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta" target="_blank" class="nav-cta">Consulta Gratuita</a></li>
+  </ul>
+</nav>
+
+<!-- WHATSAPP -->
+<a class="wa" href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20falar%20com%20um%20advogado" target="_blank">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Falar com Advogado
+</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Escritório de Advocacia · São Paulo</div>
+      <h1 class="hero-title">
+        Defendendo seus<br>
+        direitos com<br>
+        <em>excelência</em>
+      </h1>
+      <p class="hero-desc">Mais de 20 anos de atuação nas mais complexas causas do direito brasileiro. Compromisso, ética e resultados para você e sua empresa.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20gratuita" target="_blank" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Consulta Gratuita
+        </a>
+        <a href="#areas" class="btn-ghost">Nossas Áreas &rarr;</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-icon">⚖️</div>
+        <div>
+          <div class="hero-card-title">Direito Civil &amp; Família</div>
+          <div class="hero-card-text">Divórcios, inventários, contratos e disputas civis</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🏢</div>
+        <div>
+          <div class="hero-card-title">Direito Empresarial</div>
+          <div class="hero-card-text">Fusões, contratos, compliance e proteção societária</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">👷</div>
+        <div>
+          <div class="hero-card-title">Direito Trabalhista</div>
+          <div class="hero-card-text">Defesa de empresas e trabalhadores em disputas</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🏛️</div>
+        <div>
+          <div class="hero-card-title">Direito Tributário</div>
+          <div class="hero-card-text">Planejamento fiscal e defesa em execuções fiscais</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <div class="hnum"><div class="stat-num">2.400+</div><div class="stat-label">Casos resolvidos</div></div>
+      <div class="hnum"><div class="stat-num">20+</div><div class="stat-label">Anos de experiência</div></div>
+      <div class="hnum"><div class="stat-num">98%</div><div class="stat-label">Clientes satisfeitos</div></div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-line"></div>Role para conhecer</div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item">⚖ Ética Profissional</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">⚖ Atendimento Personalizado</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">⚖ Sigilo Absoluto</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">⚖ Resultados Comprovados</div>
+  <div class="strip-dot"></div>
+  <div class="strip-item">⚖ Consulta Gratuita</div>
+</div>
+
+<!-- SOBRE -->
+<section class="section sobre" id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-content reveal">
+      <div class="label">O Escritório</div>
+      <h2 class="heading">Tradição e <em>excelência</em><br>a seu lado</h2>
+      <p>Fundado em 2004 pelo Dr. Ricardo Ferreira, o escritório Ferreira & Associados consolidou-se como uma das referências em advocacia corporativa e contenciosa de São Paulo, com atuação em todo o território nacional.</p>
+      <p>Nossa equipe multidisciplinar une profunda expertise jurídica a um atendimento humanizado, garantindo que cada cliente receba a atenção que merece em um dos momentos mais delicados de sua vida.</p>
+      <div class="sobre-valores">
+        <div class="valor-item">
+          <div class="valor-title">Ética</div>
+          <div class="valor-text">Atuação pautada pelos mais altos padrões da OAB e da deontologia jurídica.</div>
+        </div>
+        <div class="valor-item">
+          <div class="valor-title">Compromisso</div>
+          <div class="valor-text">Dedicação total a cada caso, com transparência e comunicação constante.</div>
+        </div>
+        <div class="valor-item">
+          <div class="valor-title">Estratégia</div>
+          <div class="valor-text">Análise criteriosa e planejamento estratégico para maximizar resultados.</div>
+        </div>
+        <div class="valor-item">
+          <div class="valor-title">Inovação</div>
+          <div class="valor-text">Uso de tecnologia jurídica para agilidade e precisão nos processos.</div>
+        </div>
+      </div>
+      <a href="https://wa.me/5511999999999?text=Quero%20agendar%20uma%20consulta" target="_blank" class="btn-primary">Agendar Consulta &rarr;</a>
+    </div>
+    <div class="sobre-img-wrap reveal">
+      <img class="sobre-img-a"
+        src="https://images.unsplash.com/photo-1589578527966-fdac0f44566c?w=900&q=80&auto=format&fit=crop"
+        alt="Escritório de advocacia">
+      <img class="sobre-img-b"
+        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80&auto=format&fit=crop"
+        alt="Advogado em reunião">
+      <div class="sobre-badge">
+        <div class="badge-num">20+</div>
+        <div class="badge-txt">Anos de<br>Experiência</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁREAS -->
+<section class="section areas" id="areas">
+  <div class="areas-inner">
+    <div class="areas-header reveal">
+      <div class="label">Atuação</div>
+      <h2 class="heading heading-light">Nossas <em>Áreas</em></h2>
+    </div>
+    <div class="areas-grid reveal">
+      <div class="area-item">
+        <span class="area-icon">⚖️</span>
+        <div class="area-title">Direito Civil</div>
+        <p class="area-text">Contratos, responsabilidade civil, posse e propriedade, obrigações e ações indenizatórias.</p>
+      </div>
+      <div class="area-item">
+        <span class="area-icon">👨‍👩‍👧</span>
+        <div class="area-title">Direito de Família</div>
+        <p class="area-text">Divórcio, guarda de filhos, pensão alimentícia, inventário e partilha de bens.</p>
+      </div>
+      <div class="area-item">
+        <span class="area-icon">🏢</span>
+        <div class="area-title">Direito Empresarial</div>
+        <p class="area-text">Constituição de empresas, contratos comerciais, fusões, aquisições e compliance.</p>
+      </div>
+      <div class="area-item">
+        <span class="area-icon">👷</span>
+        <div class="area-title">Direito Trabalhista</div>
+        <p class="area-text">Defesa trabalhista para empresas e trabalhadores, reclamações e acordos coletivos.</p>
+      </div>
+      <div class="area-item">
+        <span class="area-icon">🏛️</span>
+        <div class="area-title">Direito Tributário</div>
+        <p class="area-text">Planejamento fiscal, defesa em autos de infração e execuções fiscais da União e estados.</p>
+      </div>
+      <div class="area-item">
+        <span class="area-icon">🏠</span>
+        <div class="area-title">Direito Imobiliário</div>
+        <p class="area-text">Compra e venda, locações, usucapião, incorporações e regularização de imóveis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section class="section equipe" id="equipe">
+  <div class="equipe-inner">
+    <div class="equipe-header reveal">
+      <div class="label">Nossos Especialistas</div>
+      <h2 class="heading">Quem vai<br><em>te defender</em></h2>
+    </div>
+    <div class="equipe-grid">
+      <div class="advogado-card reveal">
+        <div class="adv-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80&auto=format&fit=crop&crop=faces" alt="Dr. Ricardo Ferreira">
+        </div>
+        <div class="adv-body">
+          <div class="adv-name">Dr. Ricardo Ferreira</div>
+          <div class="adv-role">Sócio Fundador · Direito Empresarial</div>
+          <div class="adv-oab">OAB/SP 123.456 · Mestre em Direito Comercial pela USP</div>
+        </div>
+      </div>
+      <div class="advogado-card reveal">
+        <div class="adv-img-wrap">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&auto=format&fit=crop&crop=faces" alt="Dra. Camila Rocha">
+        </div>
+        <div class="adv-body">
+          <div class="adv-name">Dra. Camila Rocha</div>
+          <div class="adv-role">Sócia · Direito de Família e Sucessões</div>
+          <div class="adv-oab">OAB/SP 234.567 · Especialista em Mediação Familiar</div>
+        </div>
+      </div>
+      <div class="advogado-card reveal">
+        <div class="adv-img-wrap">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&auto=format&fit=crop&crop=faces" alt="Dr. André Matos">
+        </div>
+        <div class="adv-body">
+          <div class="adv-name">Dr. André Matos</div>
+          <div class="adv-role">Associado Sênior · Direito Tributário</div>
+          <div class="adv-oab">OAB/SP 345.678 · LLM em Tax Law pela FGV</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="section processo">
+  <div class="processo-inner">
+    <div class="processo-header reveal">
+      <div class="label">Como Trabalhamos</div>
+      <h2 class="heading">Do primeiro contato<br>à <em>vitória</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-title">Consulta Inicial Gratuita</div>
+          <p class="step-text">Você nos conta sua situação pelo WhatsApp ou telefone. Avaliamos o caso sem custo e explicamos as possibilidades jurídicas com clareza e honestidade.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-title">Análise e Estratégia</div>
+          <p class="step-text">Nossa equipe realiza um estudo aprofundado do seu caso, mapeando riscos, oportunidades e definindo a melhor estratégia jurídica para alcançar seus objetivos.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-title">Atuação e Acompanhamento</div>
+          <p class="step-text">Executamos a estratégia com rigor técnico, mantendo você informado em cada etapa do processo. Transparência total, sem surpresas.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-title">Resultado e Pós-atendimento</div>
+          <p class="step-text">Buscamos o melhor desfecho possível e continuamos disponíveis para orientações futuras. Nosso compromisso não termina com o processo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section depos" id="depoimentos">
+  <div class="depos-inner">
+    <div class="depos-header reveal">
+      <div class="label">Depoimentos</div>
+      <h2 class="heading heading-light">O que dizem<br><em>nossos clientes</em></h2>
+    </div>
+    <div class="depos-grid">
+      <div class="depo reveal">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"O Dr. Ricardo foi fundamental na disputa pela minha empresa. Profissionalismo, estratégia e resultado. Sem dúvida o melhor escritório que já contratei."</p>
+        <div class="depo-author">
+          <img class="depo-avatar" src="https://i.pravatar.cc/80?img=68" alt="Carlos Mendonça">
+          <div><div class="depo-name">Carlos Mendonça</div><div class="depo-caso">Direito Empresarial</div></div>
+        </div>
+      </div>
+      <div class="depo reveal">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"Passei por um divórcio muito difícil. A Dra. Camila me amparou com toda a competência e sensibilidade que eu precisava. Saí com a guarda dos meus filhos."</p>
+        <div class="depo-author">
+          <img class="depo-avatar" src="https://i.pravatar.cc/80?img=47" alt="Mariana Costa">
+          <div><div class="depo-name">Mariana Costa</div><div class="depo-caso">Direito de Família</div></div>
+        </div>
+      </div>
+      <div class="depo reveal">
+        <div class="depo-stars">★★★★★</div>
+        <p class="depo-text">"Recuperamos R$ 1,2 milhão em créditos tributários indevidos graças ao trabalho excepcional do Dr. André. Recomendo para qualquer empresa que queira proteger seu caixa."</p>
+        <div class="depo-author">
+          <img class="depo-avatar" src="https://i.pravatar.cc/80?img=53" alt="Paulo Silveira">
+          <div><div class="depo-name">Paulo Silveira</div><div class="depo-caso">Direito Tributário</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal">
+    <h2 class="heading">Seu problema tem <em>solução jurídica</em></h2>
+    <p class="cta-sub">Não enfrente sozinho questões legais complexas. Nossa equipe está pronta para ouvir você hoje mesmo — a consulta inicial é gratuita.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20gratuita" target="_blank" class="btn-navy">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Consulta Gratuita pelo WhatsApp
+      </a>
+      <a href="tel:+551134567890" class="btn-outline-navy">📞 (11) 3456-7890</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section contato" id="contato">
+  <div class="contato-inner">
+    <div class="contato-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80&auto=format&fit=crop" alt="Escritório Ferreira & Associados">
+    </div>
+    <div class="contato-content reveal">
+      <div class="label">Fale Conosco</div>
+      <h2 class="heading heading-light">Estamos<br><em>disponíveis</em></h2>
+      <div class="info-items">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Endereço</div>
+            <div class="info-value">Av. Paulista, 1000 — 12º andar<br>Bela Vista, São Paulo · SP 01310-100</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">⏰</div>
+          <div>
+            <div class="info-label">Horário</div>
+            <div class="info-value">Segunda a Sexta: 8h — 19h<br>Sábado: 9h — 13h (com agendamento)</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">Telefone &amp; WhatsApp</div>
+            <div class="info-value">(11) 3456-7890<br>(11) 99999-9999</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div>
+            <div class="info-label">E-mail</div>
+            <div class="info-value">contato@ferreiraadvogados.com.br</div>
+          </div>
+        </div>
+      </div>
+      <a href="https://wa.me/5511999999999?text=Olá!%20Quero%20agendar%20uma%20consulta" target="_blank" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar pelo WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="f-logo">Ferreira <span>&amp;</span> Associados</div>
+      <p class="f-tagline">Advocacia e Consultoria Jurídica de alto padrão em São Paulo desde 2004.</p>
+    </div>
+    <div>
+      <div class="f-col-title">Navegação</div>
+      <ul class="f-links">
+        <li><a href="#sobre">O Escritório</a></li>
+        <li><a href="#areas">Áreas de Atuação</a></li>
+        <li><a href="#equipe">Nossa Equipe</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Áreas</div>
+      <ul class="f-links">
+        <li><a href="#">Direito Civil</a></li>
+        <li><a href="#">Direito de Família</a></li>
+        <li><a href="#">Direito Empresarial</a></li>
+        <li><a href="#">Direito Tributário</a></li>
+        <li><a href="#">Direito Trabalhista</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Contato</div>
+      <ul class="f-links">
+        <li><a href="https://wa.me/5511999999999" target="_blank">WhatsApp</a></li>
+        <li><a href="tel:+551134567890">(11) 3456-7890</a></li>
+        <li><a href="mailto:contato@ferreiraadvogados.com.br">E-mail</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="f-copy">© 2024 Ferreira & Associados · Todos os direitos reservados.</p>
+    <p class="f-oab">OAB/SP — Registro 12.345</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 60));
+
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
